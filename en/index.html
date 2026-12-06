@@ -121,6 +121,7 @@
     .price { text-align: left; }
   }
 </style>
+<link rel="stylesheet" href="../demo.css">
 </head>
 <body>
 
@@ -148,6 +149,38 @@
     </div>
   </div>
 </div>
+
+<section class="demo">
+  <div class="wrap">
+    <div class="block"><p class="eyebrow">Try it</p><h2>The idea in a few seconds</h2><p>Two features, simplified, to try.</p></div>
+    <div class="demo-grid">
+      <div class="dcard" id="rp">
+        <h3>Race plan<span class="info"><button type="button" aria-label="Note on this demo" aria-expanded="false">i</button><span class="pop" role="tooltip">This demo is deliberately simplified, both the calculation and the layout. In the app, the race plan looks different and is more precise: with your GPX file, your products and your pace.</span></span></h3>
+        <p class="sub">Sample ultra 58 km, 3,400 m elevation gain, start 6:00. Drag the goal time or move across the profile.</p>
+        <div class="rp-ctrl">
+          <div><label for="rpT">Goal time</label><div class="val" id="rpTv"></div><input type="range" id="rpT" min="300" max="720" step="15" value="480"></div>
+          <div><label for="rpC">Carbs</label><div class="val" id="rpCv"></div><input type="range" id="rpC" min="30" max="120" step="5" value="60"></div>
+          <div><label>On the way</label><div class="val" id="rpS" style="font-size:16px"></div><div class="sum" id="rpS2"></div></div>
+        </div>
+        <div class="rp-prof"><svg viewBox="0 0 760 290" role="img" aria-label="Elevation profile of the sample race with aid stations and planned fueling"></svg><div class="rp-tip"></div></div>
+        <div class="rp-legend"><span><i class="d"></i>Aid station</span><span><i class="t" style="background:var(--brand)"></i>Gel (40 g)</span><span><i class="t" style="background:#0A84FF"></i>Drink mix (60 g)</span></div>
+        <div class="rp-vps-h">Arrival at the aid stations</div>
+        <div class="rp-vps"></div>
+      </div>
+      <div class="dcard" id="pa">
+        <h3>Mandatory gear</h3>
+        <p class="sub">Pick your distance and tick off what you already have.</p>
+        <div class="pa-seg"></div>
+        <div class="pa-top">
+          <div class="pa-ring"><svg width="84" height="84"><circle class="bg" cx="42" cy="42" r="34" fill="none" stroke-width="9"/><circle class="fg" cx="42" cy="42" r="34" fill="none" stroke-width="9" stroke-linecap="round"/></svg><div class="n"></div></div>
+          <div class="pa-msg"></div>
+        </div>
+        <div class="pa-list"></div>
+      </div>
+    </div>
+    <p class="demo-note">Sample race and lists are made up. In the app, the organizer's list always applies.</p>
+  </div>
+</section>
 
 <section class="soft">
   <div class="wrap">
@@ -233,5 +266,6 @@
   </div>
 </footer>
 
+<script src="../demo.js"></script>
 </body>
 </html>

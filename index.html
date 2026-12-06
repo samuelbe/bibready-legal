@@ -120,6 +120,7 @@
     .price { text-align: left; }
   }
 </style>
+<link rel="stylesheet" href="demo.css">
 </head>
 <body>
 
@@ -147,6 +148,38 @@
     </div>
   </div>
 </div>
+
+<section class="demo">
+  <div class="wrap">
+    <div class="block"><p class="eyebrow">Probier es aus</p><h2>Das Prinzip in wenigen Sekunden</h2><p>Zwei Funktionen vereinfacht zum Ausprobieren.</p></div>
+    <div class="demo-grid">
+      <div class="dcard" id="rp">
+        <h3>Rennplan<span class="info"><button type="button" aria-label="Hinweis zur Demo" aria-expanded="false">i</button><span class="pop" role="tooltip">Diese Demo ist bewusst vereinfacht, in Rechnung und Darstellung. In der App sieht der Rennplan anders aus und rechnet genauer: mit deiner GPX-Datei, deinen Produkten und deinem Tempo.</span></span></h3>
+        <p class="sub">Beispiel-Ultra 58 km, 3.400 Hm, Start 6:00 Uhr. Zieh an der Zielzeit oder fahr übers Profil.</p>
+        <div class="rp-ctrl">
+          <div><label for="rpT">Zielzeit</label><div class="val" id="rpTv"></div><input type="range" id="rpT" min="300" max="720" step="15" value="480"></div>
+          <div><label for="rpC">Kohlenhydrate</label><div class="val" id="rpCv"></div><input type="range" id="rpC" min="30" max="120" step="5" value="60"></div>
+          <div><label>Unterwegs</label><div class="val" id="rpS" style="font-size:16px"></div><div class="sum" id="rpS2"></div></div>
+        </div>
+        <div class="rp-prof"><svg viewBox="0 0 760 290" role="img" aria-label="Höhenprofil des Beispielrennens mit VPs und geplanter Verpflegung"></svg><div class="rp-tip"></div></div>
+        <div class="rp-legend"><span><i class="d"></i>VP</span><span><i class="t" style="background:var(--brand)"></i>Gel (40 g)</span><span><i class="t" style="background:#0A84FF"></i>Drinkmix (60 g)</span></div>
+        <div class="rp-vps-h">Ankunft an den VPs</div>
+        <div class="rp-vps"></div>
+      </div>
+      <div class="dcard" id="pa">
+        <h3>Pflichtausrüstung</h3>
+        <p class="sub">Wähl deine Distanz und hak ab, was du schon hast.</p>
+        <div class="pa-seg"></div>
+        <div class="pa-top">
+          <div class="pa-ring"><svg width="84" height="84"><circle class="bg" cx="42" cy="42" r="34" fill="none" stroke-width="9"/><circle class="fg" cx="42" cy="42" r="34" fill="none" stroke-width="9" stroke-linecap="round"/></svg><div class="n"></div></div>
+          <div class="pa-msg"></div>
+        </div>
+        <div class="pa-list"></div>
+      </div>
+    </div>
+    <p class="demo-note">Beispielrennen und Listen sind erfunden. In der App gilt immer die Liste des Veranstalters.</p>
+  </div>
+</section>
 
 <section class="soft">
   <div class="wrap">
@@ -232,5 +265,6 @@
   </div>
 </footer>
 
+<script src="demo.js"></script>
 </body>
 </html>
