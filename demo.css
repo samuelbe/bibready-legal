@@ -2,8 +2,8 @@
    Umgesetzt 06.12.2026, Vorschau: design/website-demo-vorschau.html im App-Repo */
 .demo { padding: 8px 0 56px; }
 .demo .block { margin-bottom: 26px; }
-.demo-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: stretch; }
-.dcard { background: var(--soft); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; min-width: 0; }
+.demo-grid { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(18px, 1.6vw, 28px); align-items: stretch; }
+.dcard { background: var(--soft); border-radius: 20px; padding: clamp(20px, 2vw, 32px); display: flex; flex-direction: column; min-width: 0; }
 .dcard h3 { margin: 0 0 2px; font-size: 19px; }
 .dcard .sub { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
 

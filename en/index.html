@@ -20,6 +20,8 @@
     --text: #1c1c1e; --muted: #6e6e73; --body: #3a3a3c; --bg: #ffffff; --soft: #f5f5f7; --line: #ececf0;
     --brand: #F2552C; --brand-soft: #FDE7E0; --navy: #1B1F3B; --card: #ffffff; --badge-bg: #1B1F3B; --badge-text: #ffffff;
     --with-bg: #1B1F3B; --with-text: #c9cde6; --amber: #C27A00;
+    /* Rand, iPhone im Kopf, iPhones in den Schritten: wachsen mit der Fensterbreite */
+    --m: clamp(20px, 4vw, 64px); --phw: clamp(262px, 21vw, 330px); --phs: clamp(220px, 17vw, 270px);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -30,14 +32,14 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+         font: clamp(16px, 1.05vw, 17.5px)/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   a { color: inherit; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 56px 0; }
-  h1 { font-size: 48px; line-height: 1.07; margin: 0 0 16px; letter-spacing: -.02em; }
+  .wrap { width: min(100% - 2 * var(--m), 1320px); margin: 0 auto; }
+  section { padding: clamp(56px, 6vw, 96px) 0; }
+  h1 { font-size: clamp(34px, 4.1vw, 66px); line-height: 1.07; margin: 0 0 16px; letter-spacing: -.02em; }
   h1 .l { display: block; }
   h1 .hl { display: block; color: var(--brand); }
-  h2 { font-size: 29px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -.01em; }
+  h2 { font-size: clamp(24px, 2.2vw, 36px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -.01em; }
   .eyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--brand); }
 
   header.top { display: flex; align-items: center; gap: 10px; padding: 18px 0; }
@@ -48,8 +50,8 @@
   header.top .lang span { color: var(--text); font-weight: 600; }
 
   /* Kopfbereich */
-  .hgrid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; align-items: center; padding: 16px 0 56px; }
-  .lead { font-size: 19px; color: var(--body); margin: 0 0 18px; }
+  .hgrid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(20px, 5vw, 88px); align-items: center; padding: 16px 0 56px; }
+  .lead { font-size: clamp(19px, 1.35vw, 22px); color: var(--body); margin: 0 0 18px; }
   .checks { list-style: none; padding: 0; margin: 0 0 26px; }
   .checks li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; }
   .checks li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-soft);
@@ -59,20 +61,20 @@
            font-weight: 600; font-size: 15px; background: var(--badge-bg); color: var(--badge-text); }
 
   /* Echte Bildschirmfotos im iPhone-Rahmen */
-  .ph { position: relative; width: 262px; border-radius: 50px; padding: 7px; background: #0b0b0c;
+  .ph { position: relative; width: var(--phw); border-radius: calc(var(--phw) * .19); padding: 7px; background: #0b0b0c;
         box-shadow: 0 0 0 2px #9a978f, 0 30px 60px rgba(0,0,0,.28), 0 8px 18px rgba(0,0,0,.16); }
-  .ph img { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 2868; border-radius: 43px; }
-  .ph.sm { width: 220px; border-radius: 42px; padding: 6px; }
-  .ph.sm img { border-radius: 36px; }
-  .duo { position: relative; height: 570px; }
-  .duo .back { position: absolute; right: 0; top: 40px; width: 236px; transform: rotate(5deg); }
+  .ph img { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 2868; border-radius: calc(var(--phw) * .165); }
+  .ph.sm { width: var(--phs); border-radius: calc(var(--phs) * .19); padding: 6px; }
+  .ph.sm img { border-radius: calc(var(--phs) * .165); }
+  .duo { position: relative; height: calc(var(--phw) * 2.18 + 56px); }
+  .duo .back { position: absolute; right: 0; top: 40px; width: calc(var(--phw) * .9); transform: rotate(5deg); }
   .duo .front { position: absolute; left: 10px; top: 0; z-index: 2; }
 
   /* Bisher / Mit BibReady */
   .soft { background: var(--soft); }
   .center { text-align: center; }
-  .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
-  .contrast > div { border-radius: 18px; padding: 24px; }
+  .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2vw, 32px); margin-top: 24px; }
+  .contrast > div { border-radius: 18px; padding: clamp(24px, 2.6vw, 40px); }
   .without { background: var(--card); border: 1px solid var(--line); }
   .without ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
   .with { background: var(--with-bg); color: #fff; }
@@ -81,12 +83,14 @@
   .with .msg span { color: #C27A00; font-size: 14.5px; }
   .with p { margin: 12px 0 0; color: var(--with-text); font-size: 15px; }
 
-  /* Schritte im Zickzack */
-  .zig { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 56px; }
-  .zig:last-child { margin-bottom: 0; }
-  .zig.rev .txt { order: 2; }
+  /* Schritte: ab 761 px drei nebeneinander (Text oben, iPhones auf einer Linie), schmaler untereinander */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 56px); }
+  .steps .block { grid-column: 1 / -1; }
+  .zig { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+  .zig .txt { max-width: 340px; flex: 1; }
+  .zig h2 { font-size: clamp(20px, 1.6vw, 26px); }
   .zig p { color: var(--muted); margin: 0; }
-  .crop { justify-self: center; height: 420px; overflow: hidden;
+  .crop { height: calc(var(--phs) * 1.75); overflow: hidden;
           -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
   .block { text-align: center; margin: 0 0 40px; }
   .block p { color: var(--muted); margin: 0; }
@@ -94,7 +98,7 @@
          font-weight: 700; font-size: 14px; background: var(--brand); color: #fff; margin-bottom: 6px; }
 
   /* Pro */
-  .pro { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; border-radius: 20px; padding: 30px; background: var(--soft); }
+  .pro { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; border-radius: 20px; padding: clamp(30px, 2.6vw, 40px); background: var(--soft); }
   .tag { font-size: 11px; font-weight: 800; color: #fff; background: var(--brand); padding: 3px 8px; border-radius: 99px; }
   .pro h3 { margin: 8px 0 6px; font-size: 23px; }
   .pro p { margin: 0 0 10px; }
@@ -109,14 +113,17 @@
 
   @media (max-width: 760px) {
     h1 { font-size: 34px; } h2 { font-size: 24px; } section { padding: 44px 0; }
-    .hgrid, .contrast, .zig, .pro { grid-template-columns: 1fr; }
+    .hgrid, .contrast, .pro, .steps { grid-template-columns: 1fr; }
     .hgrid { padding-bottom: 40px; }
     .badge { display: flex; width: fit-content; margin: 0 auto; }
     .duo { height: auto; display: flex; justify-content: center; }
     .duo .back { display: none; }
     .duo .front { position: static; width: 240px; }
-    .zig { gap: 20px; }
-    .zig.rev .txt { order: 0; }
+    .zig { gap: 20px; margin-bottom: 56px; align-items: stretch; text-align: left; }
+    .zig:last-child { margin-bottom: 0; }
+    .zig .txt { max-width: none; }
+    .zig h2 { font-size: 24px; }
+    .crop { align-self: center; }
     .crop { height: 360px; }
     .price { text-align: left; }
   }
@@ -196,14 +203,14 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap steps">
     <div class="block"><p class="eyebrow">Mandatory gear</p><h2>Pack in three steps</h2></div>
     <div class="zig">
       <div class="txt"><span class="num">1</span><h2>Choose your race</h2><p>The catalog contains verified trail and ultra races with all
         distances and their mandatory gear lists. Not listed? Then create your race yourself.</p></div>
       <div class="crop"><div class="ph sm"><img src="../img/screens/en/03-katalog.jpg" width="640" height="1390" loading="lazy" alt="Race catalog in BibReady, sorted by month"></div></div>
     </div>
-    <div class="zig rev">
+    <div class="zig">
       <div class="txt"><span class="num">2</span><h2>Record your gear once</h2><p>Jacket, headlamp, vest: with weight and category.
         BibReady matches your items to the mandatory items of every race.</p></div>
       <div class="crop"><div class="ph sm"><img src="../img/screens/en/05-ausruestung.jpg" width="640" height="1390" loading="lazy" alt="Gear in BibReady by category with weight"></div></div>
@@ -217,7 +224,7 @@
 </section>
 
 <section class="soft">
-  <div class="wrap">
+  <div class="wrap steps">
     <div class="block"><p class="eyebrow">Race plan</p><h2>Plan your race in three steps</h2>
       <p>For your race from the catalog or any race of your own, as soon as you have the GPX file.</p></div>
     <div class="zig">
@@ -225,7 +232,7 @@
         Slide along the profile to see the spot on the map.</p></div>
       <div class="crop"><div class="ph sm"><img src="../img/screens/en/10-rennplan-strecke.jpg" width="640" height="1390" loading="lazy" alt="Race plan in BibReady: map with aid stations and course stats"></div></div>
     </div>
-    <div class="zig rev">
+    <div class="zig">
       <div class="txt"><span class="num">2</span><h2>Plan your splits</h2><p>Enter your goal time and start time. BibReady spreads the time across the sections by distance and
         elevation and shows the clock time at each aid station.</p></div>
       <div class="crop"><div class="ph sm"><img src="../img/screens/en/11-rennplan-zeiten.jpg" width="640" height="1390" loading="lazy" alt="Split times in BibReady: duration, elevation and arrival for each section"></div></div>
