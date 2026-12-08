@@ -147,3 +147,9 @@
   .w-wrap { padding: 70px 0 60px; order: -1; }
   .watch { --ws: 230px; }
 }
+
+/* Dynamic Island in allen Handyrahmen (08.12.2026): Simulator-Fotos (⌘S) enthalten sie nicht.
+   Maße wie in design/appstore/vorlage.html (x 520–800, y 43–152 bei 1320 px Breite). Prozentwerte von left, width
+   und margin-top beziehen sich auf die Rahmenbreite, daher passt die Insel bei jeder Größe. */
+.ph::after { content: ""; position: absolute; left: 50%; top: 0; width: 20.4%; aspect-ratio: 280 / 109; margin-top: 5.2%;
+             transform: translateX(-50%); border-radius: 999px; background: #000; pointer-events: none; }
