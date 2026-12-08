@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6837727596">
 <title>BibReady: Pflichtausrüstung und Rennplan für Trail und Ultra</title>
 <meta name="description" content="Pflichtausrüstung automatisch mit deiner Ausrüstung abgleichen und das Rennen planen: Strecke, Zwischenzeiten und Verpflegung je VP, auch als Kurs auf deiner Uhr. iPhone-App für Trail- und Ultrarennen.">
 <meta property="og:title" content="BibReady: Pflichtausrüstung abgehakt. Rennen durchgeplant.">
@@ -59,6 +60,8 @@
                        justify-content: center; margin-top: 2px; }
   .badge { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
            font-weight: 600; font-size: 15px; background: var(--badge-bg); color: var(--badge-text); }
+  .badge.store { padding: 0; background: none; border-radius: 0; }
+  .badge.store img { display: block; height: 48px; width: auto; }
 
   /* Echte Bildschirmfotos im iPhone-Rahmen */
   .ph { position: relative; width: var(--phw); border-radius: calc(var(--phw) * .19); padding: 7px; background: #0b0b0c;
@@ -145,10 +148,7 @@
         <li>Fehlende Teile mit Namen, nicht nur als Zahl</li>
         <li>Rennplan aus deiner GPX-Datei, als Kurs auf deiner Uhr</li>
       </ul>
-      <span class="badge">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
-        Bald im App Store
-      </span>
+      <a class="badge store" href="https://apps.apple.com/app/id6837727596"><img src="img/app-store-badge-de.svg" width="144" height="48" alt="Laden im App Store"></a>
     </div>
     <div class="duo">
       <div class="ph back"><img src="img/screens/01-packliste.jpg" width="640" height="1390" alt="Packliste in BibReady: Es fehlen 2 Pflichtteile, Regenjacke mit Kapuze und Rettungsdecke"></div>
