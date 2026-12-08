@@ -142,3 +142,58 @@
   }));
   document.addEventListener('click', () => document.querySelectorAll('.info.open').forEach(i => i.classList.remove('open')));
 })();
+
+// ---------- Rennplan auf die Uhr (umgesetzt 08.12.2026) ----------
+// Gleiches Beispielrennen wie die Rennplan-Demo (58 km, VPs bei 11, 21, 35, 47). Die Uhr zeigt die nächsten Punkte,
+// kurz vor einem Punkt den Hinweis. Darstellung bewusst neutral, keine Oberfläche eines Herstellers.
+(function () {
+  const wd = document.getElementById('wd');
+  if (!wd) return;
+  const EN = document.documentElement.lang === 'en';
+  const T = EN ? { vps: ['Alpine hut', 'Valley village', 'Top station', 'Lake hut'], vp: n => 'Aid ' + n, finish: 'Finish',
+                   gel: 'Gel 40g', drink: 'Drink 30g', next: 'Up next', now: 'now', in: m => 'in ' + m + ' m', dec: '.' }
+               : { vps: ['Almhütte', 'Talort', 'Bergstation', 'Seealm'], vp: n => 'VP ' + n, finish: 'Ziel',
+                   gel: 'Gel 40g', drink: 'Trinken 30g', next: 'Als Nächstes', now: 'jetzt', in: m => 'in ' + m + ' m', dec: ',' };
+  const ctrl = [[0,700],[4,1050],[8,1600],[11,1450],[14,1900],[17,1300],[21,900],[25,1250],[29,1800],[32,2150],[35,1700],[39,1200],[43,1550],[47,1100],[51,1350],[55,900],[58,700]];
+  const ele = km => { let j = 0; while (j < ctrl.length - 2 && ctrl[j + 1][0] < km) j++;
+    const [k0, e0] = ctrl[j], [k1, e1] = ctrl[j + 1], s = (1 - Math.cos(Math.PI * (km - k0) / (k1 - k0))) / 2;
+    return e0 + (e1 - e0) * s + Math.sin(km * 2.3) * 18 + Math.sin(km * 5.1) * 9; };
+  const pts = [
+    [5.2, 'g'], [11, 'v', 0], [15, 'g'], [18.4, 'd'], [21, 'v', 1], [25, 'g'], [29.5, 'd'], [35, 'v', 2],
+    [39, 'g'], [43, 'd'], [47, 'v', 3], [51.5, 'g'], [58, 'f']
+  ].map(([km, k, i]) => ({ km, k, n: k === 'g' ? T.gel : k === 'd' ? T.drink : k === 'f' ? T.finish : T.vp(i + 1) + ' ' + T.vps[i] }));
+  const col = { g: '#F2552C', d: '#4aa3ff', v: '#ffffff', f: '#ffffff' };
+  const W = 600, H = 150, X = km => 8 + km / 58 * (W - 16), Y = e => H - 12 - (e - 550) / 1700 * (H - 36);
+  const svg = wd.querySelector('svg'), r = wd.querySelector('input'), face = document.getElementById('wf');
+  let d = ''; for (let k = 0; k <= 58.001; k += 0.2) d += (d ? 'L' : 'M') + X(k).toFixed(1) + ',' + Y(ele(k)).toFixed(1);
+  svg.innerHTML = '<path d="' + d + 'L' + X(58) + ',' + (H - 4) + 'L' + X(0) + ',' + (H - 4) + 'Z" fill="rgba(242,85,44,.2)"/>' +
+    '<path d="' + d + '" fill="none" stroke="#F2552C" stroke-width="2"/>' +
+    pts.map(p => '<circle cx="' + X(p.km).toFixed(1) + '" cy="' + (Y(ele(p.km)) - 9).toFixed(1) + '" r="' + (p.k === 'g' || p.k === 'd' ? 4 : 5) + '" fill="' + col[p.k] + '"/>').join('') +
+    '<line id="wCur" y1="4" y2="' + (H - 4) + '" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><circle id="wDot" r="5.5" fill="#fff" stroke="#F2552C" stroke-width="2.5"/>';
+  const gel = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 3h8l-1 3v2.5a5 5 0 0 1 2 4V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-6.5a5 5 0 0 1 2-4V6z"/></svg>';
+  const flag = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg>';
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function render() {
+    const km = +r.value;
+    svg.querySelector('#wCur').setAttribute('x1', X(km)); svg.querySelector('#wCur').setAttribute('x2', X(km));
+    svg.querySelector('#wDot').setAttribute('cx', X(km)); svg.querySelector('#wDot').setAttribute('cy', Y(ele(km)));
+    const next = pts.filter(p => p.km >= km - 0.05);
+    if (next.length && next[0].km - km <= 0.4) {
+      const p = next[0], m = Math.max(0, Math.round((p.km - km) * 1000 / 50) * 50);
+      face.className = 'face alert';
+      face.innerHTML = '<div class="bar"></div><div class="ico" style="background:' + (p.k === 'g' || p.k === 'd' ? col[p.k] : '#3a3a40') + '">' +
+        (p.k === 'g' || p.k === 'd' ? gel : flag) + '</div><div class="t1">' + esc(p.n) + '</div><div class="t2">' + (m === 0 ? T.now : T.in(m)) + '</div>';
+    } else {
+      face.className = 'face';
+      face.innerHTML = '<div class="top">' + T.next + '</div><div class="list">' + next.slice(0, 3).map(p =>
+        '<div class="row"><i style="background:' + col[p.k] + '"></i><span>' + esc(p.n) + '</span><em>' + (p.km - km).toFixed(1).replace('.', T.dec) + '</em></div>').join('') +
+        '</div><div class="unit">km</div>';
+    }
+  }
+  r.addEventListener('input', render);
+  // Auf dem Profil tippen oder ziehen setzt die Position
+  const fromPointer = ev => { const b = svg.getBoundingClientRect(); r.value = Math.max(0, Math.min(58, ((ev.clientX - b.left) / b.width * W - 8) / (W - 16) * 58)).toFixed(1); render(); };
+  svg.addEventListener('pointerdown', ev => { fromPointer(ev); svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener('pointermove', ev => { if (ev.buttons) fromPointer(ev); });
+  render();
+})();
