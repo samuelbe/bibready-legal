@@ -139,6 +139,10 @@
     .steps .zig h2 { font-size: 20px; }
     .steps .crop { height: 300px; }
     .hint { display: block; }
+    /* Rennplan: größere iPhones, mehr vom Bild (Höhenprofil, Verpflegung bis VP 1), Ausblenden erst ganz unten */
+    .steps.plan .ph.sm { width: 260px; border-radius: 49px; }
+    .steps.plan .ph.sm img { border-radius: 43px; }
+    .steps.plan .crop { height: 500px; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
     .price { text-align: left; }
   }
 </style>
@@ -238,7 +242,7 @@
 </section>
 
 <section class="soft">
-  <div class="wrap steps">
+  <div class="wrap steps plan">
     <div class="block"><p class="eyebrow">Rennplan</p><h2>Dein Rennen in drei Schritten durchplanen</h2>
       <p>Für dein Rennen aus dem Katalog oder jedes eigene, sobald du die GPX-Datei hast.</p></div>
     <div class="track">
