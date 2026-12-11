@@ -9,16 +9,6 @@
 <link rel="alternate" hreflang="en" href="https://bibready.app/en/confirmed.html">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<!--
-  Ziel der Weiterleitung nach dem Bestätigungslink in der Registrierungs-Mail (Supabase redirect_to).
-  - iPhone/iPad mit Anmeldedaten (?code=… bzw. #access_token=…): sofort an die App weiterreichen
-    (bibready://auth-callback mit denselben Angaben),
-    die Seite zeigt dann nur „BibReady wird geöffnet“ und einen Ersatz-Button.
-  - Sonst (PC, Mac, Android): Bestätigung anzeigen und auf die App verweisen.
-  - Fehler (z. B. Link abgelaufen oder schon benutzt): verständlicher Hinweis.
-  Die Seite liest die Angaben nur im Browser und entfernt sie danach aus der Adresszeile. Ein ?code=… ist ohne den
-  Schlüssel, der nur auf dem iPhone des Nutzers liegt, wertlos. Keine Cookies, kein Tracking.
--->
 <style>
   :root { --text:#1c1c1e; --muted:#6e6e73; --bg:#f2f2f7; --card:#ffffff; --line:#e5e5ea; --accent:#1b1f3b;
           --ok:#248a3d; --okbg:#e3f6e8; --warn:#9a5d00; --warnbg:#fff1db; --brand:#F2552C; }
@@ -67,7 +57,6 @@
   <nav class="lang" aria-label="Sprache"><span aria-current="page">Deutsch</span><a href="en/confirmed.html" hreflang="en" lang="en">English</a></nav>
 </div>
 
-<!-- Erfolg (PC, Mac oder ohne Anmeldedaten) – auch die Anzeige ohne JavaScript -->
 <section class="card state on" id="ok">
   <div class="badge" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -81,7 +70,6 @@
   <p>Dieses Fenster kannst du schließen.</p>
 </section>
 
-<!-- iPhone: wird gerade an die App übergeben -->
 <section class="card state" id="opening">
   <div class="spinner" aria-hidden="true"></div>
   <h1>BibReady wird geöffnet …</h1>
@@ -90,7 +78,6 @@
   <p style="margin-top:18px">Oder öffne BibReady selbst und melde dich mit E-Mail und Passwort an.</p>
 </section>
 
-<!-- Fehler: Link abgelaufen, schon benutzt oder ungültig -->
 <section class="card state" id="error">
   <div class="badge warn" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6"/><path d="M12 17h.01"/></svg>
