@@ -64,7 +64,7 @@
   <h1>Email confirmed</h1>
   <p class="lead">Your registration is complete. Welcome to BibReady!</p>
   <ol>
-    <li>Open BibReady on your iPhone.</li>
+    <li>Open BibReady on your phone.</li>
     <li>Under <strong>Sign In</strong>, sign in with your email address and password.</li>
   </ol>
   <p>You can close this window.</p>
@@ -124,8 +124,9 @@
 
   var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(navigator.userAgent);
 
-  if (isIOS && (query.get("code") || params.get("access_token"))) {
+  if ((isIOS || isAndroid) && (query.get("code") || params.get("access_token"))) {
     var appURL = "bibready://auth-callback" + window.location.search + (hash ? "#" + hash : "");
     document.getElementById("open-app").href = appURL;
     show("opening");
