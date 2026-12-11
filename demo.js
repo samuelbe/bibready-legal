@@ -1,5 +1,3 @@
-// Interaktive Demos auf der Startseite (DE und EN), umgesetzt 06.12.2026.
-// Erfundenes Beispielrennen, bewusst vereinfachte Rechnung (Zeit je Abschnitt nach km + Hm/100).
 (function () {
   const EN = document.documentElement.lang === 'en';
   const T = EN ? {
@@ -18,10 +16,8 @@
     vp: n => 'VP ' + n, tipKm: 'km'
   };
 
-  // ---------- Pflichtausrüstung ----------
   const pa = document.getElementById('pa');
   if (pa) {
-    // Index in T.items: 0 Rettungsdecke, 1 Handy, 2 Trinkflaschen, 3 Regenjacke, 4 Stirnlampe, 5 Pfeife, 6 Mütze, 7 Handschuhe, 8 Lange Laufhose
     const D = { '30 km': [0, 1, 3], '60 km': [0, 1, 2, 3, 4, 7], '110 km': [0, 1, 2, 3, 4, 5, 6, 7, 8] };
     const keys = Object.keys(D); let cur = keys[0]; const checked = {}; keys.forEach(k => checked[k] = new Set());
     const seg = pa.querySelector('.pa-seg'), list = pa.querySelector('.pa-list');
@@ -51,7 +47,6 @@
     render();
   }
 
-  // ---------- Rennplan ----------
   const rp = document.getElementById('rp');
   if (!rp) return;
   const ctrl = [[0,700],[4,1050],[8,1600],[11,1450],[14,1900],[17,1300],[21,900],[25,1250],[29,1800],[32,2150],[35,1700],[39,1200],[43,1550],[47,1100],[51,1350],[55,900],[58,700]];
@@ -79,7 +74,6 @@
     const t = +inT.value, c = +inC.value;
     rp.querySelector('#rpTv').textContent = hm(t) + ' h';
     rp.querySelector('#rpCv').textContent = c + ' g/h';
-    // Annahme: die Hälfte der Kohlenhydrate aus Gels (40 g), die andere aus Drinkmix (Flasche 60 g)
     const gelEvery = 40 / (c / 2) * 60, bottleEvery = 60 / (c / 2) * 60;
     const gels = [], bottles = [];
     for (let m = gelEvery * 0.75; m < t - 10; m += gelEvery) gels.push(m);
@@ -93,7 +87,6 @@
     const line = P.map((p, i) => (i ? 'L' : 'M') + X(p.km).toFixed(1) + ',' + Y(p.e).toFixed(1)).join('');
     s += '<path d="' + line + 'L' + X(58) + ',' + base + 'L' + X(0) + ',' + base + 'Z" fill="url(#rpG)"/><path class="line" d="' + line + '"/>';
     VPKM.forEach((k, i) => { s += '<line class="vpl" data-i="' + i + '" x1="' + X(k) + '" x2="' + X(k) + '" y1="' + (pt - 6) + '" y2="' + base + '"/><circle class="vpd" data-i="' + i + '" cx="' + X(k) + '" cy="' + (pt - 10) + '" r="7"/>'; });
-    // Strichleiste unter dem Profil wie in der App: eine Zeile Gels, eine Zeile Drinkmix
     [[rug1, gels, 'gel'], [rug2, bottles, 'drink']].forEach(([y, arr, cls]) => {
       s += '<line class="rug" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/>';
       arr.forEach(m => { const x = X(Math.min(57.8, Math.max(0.2, kmAt(m, t)))); s += '<line class="' + cls + '" x1="' + x + '" x2="' + x + '" y1="' + (y - 6) + '" y2="' + (y + 6) + '"/>'; });
@@ -111,7 +104,6 @@
     mark();
   }
 
-  // Ausgewählte VP: Punkt und Linie im Profil hervorheben, Karte markieren, Hinweis an der VP
   let sel = null;
   const vpLabel = i => i < VPKM.length - 1 ? T.vp(i + 1) + ' ' + T.vps[i] : T.vps[i];
   function mark() {
@@ -136,16 +128,12 @@
   rp.querySelector('.rp-vps').addEventListener('click', e => { const c = e.target.closest('.rp-vp'); if (!c) return; const i = +c.dataset.i; sel = sel === i ? null : i; mark(); });
   rp.querySelector('.rp-vps').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.rp-vp')) { e.preventDefault(); e.target.click(); } });
 
-  // Info-Hinweis per Antippen öffnen und schließen
   document.querySelectorAll('.info button').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation(); const i = b.parentElement; i.classList.toggle('open'); b.setAttribute('aria-expanded', i.classList.contains('open'));
   }));
   document.addEventListener('click', () => document.querySelectorAll('.info.open').forEach(i => i.classList.remove('open')));
 })();
 
-// ---------- Rennplan auf die Uhr (umgesetzt 08.12.2026) ----------
-// Gleiches Beispielrennen wie die Rennplan-Demo (58 km, VPs bei 11, 21, 35, 47). Die Uhr zeigt die nächsten Punkte,
-// kurz vor einem Punkt den Hinweis. Darstellung bewusst neutral, keine Oberfläche eines Herstellers.
 (function () {
   const wd = document.getElementById('wd');
   if (!wd) return;
@@ -191,7 +179,6 @@
     }
   }
   r.addEventListener('input', render);
-  // Auf dem Profil tippen oder ziehen setzt die Position
   const fromPointer = ev => { const b = svg.getBoundingClientRect(); r.value = Math.max(0, Math.min(58, ((ev.clientX - b.left) / b.width * W - 8) / (W - 16) * 58)).toFixed(1); render(); };
   svg.addEventListener('pointerdown', ev => { fromPointer(ev); svg.setPointerCapture(ev.pointerId); });
   svg.addEventListener('pointermove', ev => { if (ev.buttons) fromPointer(ev); });

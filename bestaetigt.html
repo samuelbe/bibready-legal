@@ -110,7 +110,6 @@
     });
   }
 
-  // Anmeldedaten nicht in der Adresszeile bzw. im Verlauf stehen lassen
   function clearAddress() {
     if (window.history && history.replaceState) {
       history.replaceState(null, "", window.location.pathname);
@@ -123,11 +122,9 @@
     return;
   }
 
-  // iPadOS meldet sich als Mac, hat aber Touch
   var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-  // PKCE (Standard der App): ?code=…  ·  älterer Ablauf: #access_token=…
   if (isIOS && (query.get("code") || params.get("access_token"))) {
     var appURL = "bibready://auth-callback" + window.location.search + (hash ? "#" + hash : "");
     document.getElementById("open-app").href = appURL;
